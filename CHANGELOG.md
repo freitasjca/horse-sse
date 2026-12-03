@@ -3,6 +3,20 @@
 All notable changes are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.0-alpha.2] - 2026-12-03
+
+### Added
+
+- Complete source package: `Horse.SSE.Format` and `Horse.SSE.Writer` are now
+  present alongside `Horse.SSE.Response`.
+- In-process conformance suite (`tests/HorseSSETests.dpr`): 47 assertions across
+  Format (F01–F19), Writer (W01–W15) and Response (R01–R04) — green on FPC 3.2.2,
+  FPC 3.3.1 trunk, Delphi Win64 (2026-11-18).
+- `tests/build-fpc.sh`, `tests/live-curl.sh`, `tests/SSEDemo.lpr` — FPC build gate
+  and CrossSocket live-curl gate (4 events in 2 s, FPC trunk, 2026-11-18).
+- `scripts/build.bat`, `scripts/run-tests.bat` — Windows build and test helpers.
+- `boss.json` with package metadata and Horse >=3.3.13 dependency floor.
+
 ## [0.1.0-alpha.1] - 2026-11-18
 
 ### Added
