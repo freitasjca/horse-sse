@@ -103,6 +103,7 @@ $BuildDir = Join-Path $Out "dcu"
 New-Item -ItemType Directory -Force -Path $BuildDir | Out-Null
 
 $unitPath = "$HorseDir\src;$HorseSseDir\src"
+$nsPath    = "System;Vcl;Vcl.Imaging;Web;IndyCore;IndyProtocols;IndySystem;Soap;Data;Xml"
 
 Write-Host "=== horse-sse Indy live gate ==="
 Write-Host "compiler:  $dcc64"
@@ -114,7 +115,7 @@ Write-Host ""
 
 Write-Host "--- build ---"
 $buildLog = Join-Path $Out "build.log"
-& $dcc64 $Program "-U$unitPath" "-E$Out" "-N0$BuildDir" > $buildLog 2>&1
+& $dcc64 $Program "-U$unitPath" "-NS$nsPath" "-E$Out" "-N0$BuildDir" > $buildLog 2>&1
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Build FAILED (dcc64 exit $LASTEXITCODE):"
     Get-Content $buildLog | Select-Object -Last 30
