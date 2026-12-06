@@ -1,7 +1,7 @@
 {
 	"name": "horse-sse",
 	"description": "Server-Sent Events protocol for Horse: a correct event writer (event, id, retry, multi-line data, comments, heartbeat, UTF-8) on top of Res.SendStream. Protocol only; the streaming transport stays in Horse core and its providers.",
-	"version": "0.1.0-alpha.2",
+	"version": "0.1.0",
 	"homepage": "https://github.com/freitasjca/horse-sse",
 	"mainsrc": "src/",
 	"projects": [],
