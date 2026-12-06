@@ -158,8 +158,22 @@ streaming loop without `THorseSSEWriter`.
 | Delphi | 10.4 Sydney or later |
 | FPC | 3.2.2 or later |
 
-Any Horse provider that supports `Res.SendStream` works: CrossSocket, nghttp2, mORMot,
-Indy (original Horse default), and fphttpserver (FPC).
+## Provider support
+
+Any Horse provider that implements `Res.SendStream` works. Live-validated providers:
+
+| Provider | Transport | Platform | Notes |
+|----------|-----------|----------|-------|
+| CrossSocket | HTTP/1.1 | Windows / Linux / macOS | Default with `{$DEFINE HORSE_PROVIDER_CROSSSOCKET}` |
+| nghttp2 | HTTP/2 (h2c + TLS) | Windows / Linux | Default with `{$DEFINE HORSE_PROVIDER_NGHTTP2}` |
+| Indy | HTTP/1.1 | Windows | Horse default on Delphi (no define needed). Requires the `Horse.Response.pas` chunked-SSE fix — see note below. |
+| fphttpserver | HTTP/1.1 | Linux / macOS | Horse default on FPC (no define needed). Single-threaded; each SSE session holds the server thread. |
+| mORMot | HTTP/1.1 + HTTP/2 | Windows / Linux | With `{$DEFINE HORSE_PROVIDER_MORMOT}` |
+
+> **Indy note:** Horse's `Horse.Response.pas` must include the chunked-transfer fix for SSE
+> ([fork commit `1643415`](https://github.com/freitasjca/horse/commit/1643415), pending upstream PR).
+> Without it `SendRawHeaders` emits `Content-Length: 0` and clients stop reading immediately.
+> CrossSocket, nghttp2, mORMot, and fphttpserver are unaffected.
 
 ## License
 
