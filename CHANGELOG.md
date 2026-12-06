@@ -3,6 +3,27 @@
 All notable changes are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- `tests/SSEDemoNghttp2.lpr` + `tests/live-curl-nghttp2.sh` — nghttp2/h2c live-curl
+  gate: 4 events in 2 s over HTTP/2 clear-text, FPC trunk 3.3.1 (2026-12-04).
+  FPC 3.2.2 also accepted; no DCS or LazUtils paths required.
+- `tests/SSEDemoIndy.dpr` + `tests/live-curl-indy.ps1` — Indy/Windows live-curl
+  gate: 4 events in 2 s over HTTP/1.1, Delphi 12 Win64 (2026-12-05).
+- `tests/SSEDemoFPH.lpr` + `tests/live-curl-fphttpserver.sh` — fphttpserver/FPC
+  live-curl gate: 4 events in 2 s over HTTP/1.1, FPC trunk 3.3.1 (2026-12-05).
+  Accepts both FPC trunk and FPC 3.2.2; no extra library paths required.
+
+### Notes
+
+- The Indy gate requires a fix to `Horse.Response.pas` in the Horse repo
+  (fork commit `1643415`): `SendRawHeaders` must set
+  `FResponseInfo.TransferEncoding := 'chunked'` for SSE rather than
+  `ContentLength := 0`, otherwise Indy emits `Content-Length: 0` and clients
+  stop reading before the first event. This fix is pending an upstream PR.
+
 ## [0.1.0-alpha.2] - 2026-12-03
 
 ### Added
